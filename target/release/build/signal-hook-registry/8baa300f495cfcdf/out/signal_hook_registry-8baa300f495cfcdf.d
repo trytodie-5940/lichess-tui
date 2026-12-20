@@ -1,9 +1,0 @@
-/home/emiliederochefort/Загрузки/lichess-tui/target/release/build/signal-hook-registry/8baa300f495cfcdf/out/signal_hook_registry-8baa300f495cfcdf.d: /home/emiliederochefort/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/signal-hook-registry-1.4.9/src/lib.rs /home/emiliederochefort/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/signal-hook-registry-1.4.9/src/half_lock.rs /home/emiliederochefort/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/signal-hook-registry-1.4.9/src/vec_map.rs
-
-/home/emiliederochefort/Загрузки/lichess-tui/target/release/build/signal-hook-registry/8baa300f495cfcdf/out/libsignal_hook_registry-8baa300f495cfcdf.rlib: /home/emiliederochefort/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/signal-hook-registry-1.4.9/src/lib.rs /home/emiliederochefort/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/signal-hook-registry-1.4.9/src/half_lock.rs /home/emiliederochefort/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/signal-hook-registry-1.4.9/src/vec_map.rs
-
-/home/emiliederochefort/Загрузки/lichess-tui/target/release/build/signal-hook-registry/8baa300f495cfcdf/out/libsignal_hook_registry-8baa300f495cfcdf.rmeta: /home/emiliederochefort/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/signal-hook-registry-1.4.9/src/lib.rs /home/emiliederochefort/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/signal-hook-registry-1.4.9/src/half_lock.rs /home/emiliederochefort/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/signal-hook-registry-1.4.9/src/vec_map.rs
-
-/home/emiliederochefort/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/signal-hook-registry-1.4.9/src/lib.rs:
-/home/emiliederochefort/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/signal-hook-registry-1.4.9/src/half_lock.rs:
-/home/emiliederochefort/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/signal-hook-registry-1.4.9/src/vec_map.rs:
