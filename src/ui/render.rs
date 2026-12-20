@@ -1,4 +1,4 @@
-use super::{board, Grid};
+use super::{board, pieces, Grid};
 use crate::state::*;
 use ratatui::{
     layout::{Constraint::*, Layout, Rect},
@@ -35,12 +35,16 @@ fn clock(ms: u64) -> String {
 pub fn render(f: &mut Frame, a: &mut App) {
     let r = f.area();
     a.grid = Grid::default();
+    // Board needs at least the compact tier: 8*3 cols + gutter, 8 rows + gutter.
     if r.width < 68 || r.height < 23 {
         f.render_widget(Paragraph::new("Minimum 68 × 23 · Ctrl+C exit"), r);
         return;
     }
+    // Reserve enough body height so the board area can host the big 7x3 cells
+    // (8*3 rows + 1 row file-label gutter); Min() keeps panels from collapsing
+    // when the terminal is squeezed to its minimum size.
     let [header, body, keys, err] =
-        Layout::vertical([Length(2), Min(19), Length(1), Length(1)]).areas(r);
+        Layout::vertical([Length(2), Min(25), Length(1), Length(1)]).areas(r);
     let user = a
         .profile
         .as_ref()
@@ -118,6 +122,15 @@ pub fn render(f: &mut Frame, a: &mut App) {
     }
     let [left, right] = Layout::horizontal([Percentage(53), Percentage(47)]).areas(body);
     let g = &a.game;
+    // Adaptive split: guarantee the board area can host at least the compact
+    // 3x1 tier (8*3 + gutter cols / 8 + gutter rows) when the window is small.
+    let board_w = ((8 * pieces::W_SMALL + 3) as u16).min(r.width.saturating_sub(30));
+    let big_w = (8 * pieces::W_BIG + 2) as u16;
+    let left = if body.width >= big_w {
+        left
+    } else {
+        Rect::new(left.x, left.y, board_w.max(left.width), left.height)
+    };
     a.grid = board(f, left, g);
     let [top, bottom, hist, input, log] =
         Layout::vertical([Length(3), Length(3), Min(4), Length(3), Length(5)]).areas(right);

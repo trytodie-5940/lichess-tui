@@ -1,4 +1,5 @@
-use crate::state::{symbol, Game};
+use super::pieces;
+use crate::state::Game;
 use ratatui::{
     layout::Rect,
     style::{Color as C, Style, Stylize},
@@ -29,8 +30,10 @@ impl Grid {
     }
 }
 pub fn board(f: &mut Frame, r: Rect, g: &Game) -> Grid {
-    let h = ((r.height - 1) / 8).min((r.width - 2) / 16).clamp(1, 5);
-    let w = (h * 2).max(3);
+    // Adaptive cell size: 7x3 / 5x3 glyphs with padding, fallback 3x1 when the
+    // terminal is squeezed (height < 28 rows or too narrow). Gutter: 2 cols for
+    // rank labels on the left, 1 row below the board for file labels.
+    let (w, h) = pieces::cell_size(r.width.saturating_sub(2), r.height.saturating_sub(1));
     let grid = Grid {
         x: r.x + 2 + (r.width - 2 - w * 8) / 2,
         y: r.y + (r.height - 1 - h * 8) / 2,
@@ -57,14 +60,23 @@ pub fn board(f: &mut Frame, r: Rect, g: &Game) -> Grid {
             };
             f.render_widget(Block::default().bg(bg), Rect::new(x, y, w, h));
             let p = g.pos.board().piece_at(s);
-            let glyph = p
-                .map(symbol)
-                .unwrap_or(if g.legal.contains(&s) { '•' } else { ' ' });
+            let (glyph, style) = match p {
+                Some(piece) => (
+                    pieces::glyph(piece),
+                    Style::default()
+                        .fg(pieces::fg(piece.color))
+                        .add_modifier(ratatui::style::Modifier::BOLD),
+                ),
+                None if g.legal.contains(&s) => ('•', Style::default().fg(C::DarkGray).bold()),
+                _ => (' ', Style::default()),
+            };
+            // Solid glyph centered on the middle row of the padded cell.
+            let mid = y + h / 2;
             f.render_widget(
                 Paragraph::new(glyph.to_string())
-                    .style(Style::default().fg(C::Black).bold())
+                    .style(style)
                     .centered(),
-                Rect::new(x, y + h / 2, w, 1),
+                Rect::new(x, mid, w, 1),
             );
             if col == 0 {
                 f.render_widget(
