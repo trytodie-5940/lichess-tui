@@ -1,0 +1,11 @@
+/home/user/sandbox/lichess-tui/target/release/deps/hyper_rustls-641d6249ef4e6522.d: /home/user/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/hyper-rustls-0.27.11/src/lib.rs /home/user/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/hyper-rustls-0.27.11/src/config.rs /home/user/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/hyper-rustls-0.27.11/src/connector.rs /home/user/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/hyper-rustls-0.27.11/src/connector/builder.rs /home/user/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/hyper-rustls-0.27.11/src/stream.rs
+
+/home/user/sandbox/lichess-tui/target/release/deps/libhyper_rustls-641d6249ef4e6522.rlib: /home/user/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/hyper-rustls-0.27.11/src/lib.rs /home/user/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/hyper-rustls-0.27.11/src/config.rs /home/user/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/hyper-rustls-0.27.11/src/connector.rs /home/user/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/hyper-rustls-0.27.11/src/connector/builder.rs /home/user/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/hyper-rustls-0.27.11/src/stream.rs
+
+/home/user/sandbox/lichess-tui/target/release/deps/libhyper_rustls-641d6249ef4e6522.rmeta: /home/user/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/hyper-rustls-0.27.11/src/lib.rs /home/user/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/hyper-rustls-0.27.11/src/config.rs /home/user/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/hyper-rustls-0.27.11/src/connector.rs /home/user/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/hyper-rustls-0.27.11/src/connector/builder.rs /home/user/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/hyper-rustls-0.27.11/src/stream.rs
+
+/home/user/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/hyper-rustls-0.27.11/src/lib.rs:
+/home/user/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/hyper-rustls-0.27.11/src/config.rs:
+/home/user/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/hyper-rustls-0.27.11/src/connector.rs:
+/home/user/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/hyper-rustls-0.27.11/src/connector/builder.rs:
+/home/user/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/hyper-rustls-0.27.11/src/stream.rs:

@@ -1,0 +1,10 @@
+/home/emiliederochefort/Загрузки/lichess-tui/target/release/build/autocfg/283e0b4f11e5b31e/out/autocfg-283e0b4f11e5b31e.d: /home/emiliederochefort/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/autocfg-1.5.2/src/lib.rs /home/emiliederochefort/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/autocfg-1.5.2/src/error.rs /home/emiliederochefort/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/autocfg-1.5.2/src/rustc.rs /home/emiliederochefort/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/autocfg-1.5.2/src/version.rs
+
+/home/emiliederochefort/Загрузки/lichess-tui/target/release/build/autocfg/283e0b4f11e5b31e/out/libautocfg-283e0b4f11e5b31e.rlib: /home/emiliederochefort/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/autocfg-1.5.2/src/lib.rs /home/emiliederochefort/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/autocfg-1.5.2/src/error.rs /home/emiliederochefort/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/autocfg-1.5.2/src/rustc.rs /home/emiliederochefort/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/autocfg-1.5.2/src/version.rs
+
+/home/emiliederochefort/Загрузки/lichess-tui/target/release/build/autocfg/283e0b4f11e5b31e/out/libautocfg-283e0b4f11e5b31e.rmeta: /home/emiliederochefort/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/autocfg-1.5.2/src/lib.rs /home/emiliederochefort/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/autocfg-1.5.2/src/error.rs /home/emiliederochefort/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/autocfg-1.5.2/src/rustc.rs /home/emiliederochefort/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/autocfg-1.5.2/src/version.rs
+
+/home/emiliederochefort/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/autocfg-1.5.2/src/lib.rs:
+/home/emiliederochefort/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/autocfg-1.5.2/src/error.rs:
+/home/emiliederochefort/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/autocfg-1.5.2/src/rustc.rs:
+/home/emiliederochefort/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/autocfg-1.5.2/src/version.rs:
