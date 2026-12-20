@@ -41,42 +41,54 @@ impl Api {
                 gate.duration_since(Instant::now()).as_secs() + 1
             )));
         }
+        // NB: no per-request timeout on the builder — reqwest's `timeout` also
+        // bounds streaming responses (NDJSON), which must stay open. The
+        // connect_timeout(10s) from the client plus the overall send timeout
+        // below cover stalls for these short non-streaming calls.
         let response = timeout(Duration::from_secs(20), r.bearer_auth(&*self.token).send())
             .await
             .map_err(|_| Error::Api("Request timed out".into()))??;
         let status = response.status();
         if status.as_u16() == 429 {
+            // Respect server-provided delay verbatim (it may be < 60s);
+            // fall back to 60s only when the header is absent/unparsable.
             let seconds = response
                 .headers()
                 .get("retry-after")
                 .and_then(|v| v.to_str().ok()?.parse::<u64>().ok())
                 .unwrap_or(60)
-                .clamp(60, 86400);
+                .min(86400);
             *gate = Instant::now() + Duration::from_secs(seconds);
             return Err(Error::Api(format!("429: wait {seconds}s")));
         }
         if !status.is_success() {
-            let text = timeout(Duration::from_secs(5), response.text())
-                .await
-                .ok()
-                .and_then(|v| v.ok())
-                .unwrap_or_default();
-            return Err(Error::Api(format!(
-                "{status}: {}",
-                text.chars()
-                    .filter(|c| !c.is_control())
-                    .take(180)
-                    .collect::<String>()
-            )));
+            // Read the error body *before* applying an outer timeout to it,
+            // then cap the displayed length. Previously a slow body read or a
+            // nested-timeout race silently dropped the whole error text.
+            let text = match timeout(Duration::from_secs(5), response.text()).await {
+                Ok(Ok(t)) => t,
+                Ok(Err(e)) => format!("<body read failed: {e}>"),
+                Err(_) => "<body read timed out>".to_string(),
+            };
+            let brief: String = text
+                .chars()
+                .filter(|c| !c.is_control())
+                .take(180)
+                .collect();
+            return Err(Error::Api(if brief.is_empty() {
+                format!("{status}")
+            } else {
+                format!("{status}: {brief}")
+            }));
         }
         Ok(response)
     }
     pub async fn get_account(&self) -> Result<Account> {
         let data = self
             .send(
-                self.http
-                    .get(format!("{BASE}/account"))
-                    .timeout(Duration::from_secs(15)),
+                // NB: no `.timeout()` here — reqwest's per-request timeout also
+                // bounds the response body read and would break streaming.
+                self.http.get(format!("{BASE}/account")),
             )
             .await?
             .bytes()

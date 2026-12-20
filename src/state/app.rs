@@ -105,6 +105,11 @@ impl App {
         self.screen = Screen::Lobby;
     }
     fn search(&mut self) {
+        // Cancel any previous pending seek before starting a new one, so stale
+        // responses can't leak connections or resurrect an old UI state.
+        if let Some(j) = self.seek.take() {
+            j.abort()
+        }
         if !self.online {
             self.fail("Not connected. Check LICHESS_TOKEN (board:play)");
             return;
@@ -169,6 +174,9 @@ impl App {
                     return;
                 }
                 if let Some(api) = self.api.clone() {
+                    // A new game is starting: cancel the pending seek task and
+                    // drop its connection instead of letting it hang until the
+                    // 20s request timeout.
                     self.cancel();
                     if let Some(j) = self.stream.take() {
                         j.abort()

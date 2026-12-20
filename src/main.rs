@@ -26,9 +26,12 @@ impl Drop for Restore {
 fn main() -> Result<()> {
     let original = panic::take_hook();
     panic::set_hook(Box::new(move |info| {
+        // Restore the terminal first so the panic message is readable and the
+        // user lands back on the normal screen. No explicit exit(): unwinding
+        // lets `Restore`'s Drop run too, and the process still exits non-zero
+        // via the panic's default abort/exit path after the hook returns.
         restore();
         original(info);
-        std::process::exit(1)
     }));
     tokio::runtime::Builder::new_multi_thread()
         .enable_all()
