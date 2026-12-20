@@ -13,6 +13,9 @@ pub struct Perf {
 #[derive(Deserialize)]
 pub struct GameInfo {
     pub id: String,
+    // #[serde(default)] — Lichess may omit fields on edge events; a hard
+    // requirement here would fail deserialization and drop the whole event.
+    #[serde(default)]
     pub color: String,
     pub variant: Option<Variant>,
     pub winner: Option<String>,
@@ -47,9 +50,13 @@ pub struct Player {
 }
 #[derive(Deserialize)]
 pub struct State {
+    #[serde(default)]
     pub moves: String,
+    #[serde(default)]
     pub wtime: u64,
+    #[serde(default)]
     pub btime: u64,
+    #[serde(default)]
     pub status: String,
     pub winner: Option<String>,
     pub wdraw: Option<bool>,
